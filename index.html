@@ -1,0 +1,119 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Studio Revants | Client Gallery</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #111;
+  color: white;
+}
+
+header {
+  text-align: center;
+  padding: 25px 10px;
+  border-bottom: 1px solid #333;
+}
+
+h1 {
+  margin: 0;
+  letter-spacing: 2px;
+}
+
+header p {
+  color: #aaa;
+  font-size: 12px;
+  letter-spacing: 3px;
+}
+
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+  padding: 12px;
+}
+
+.photo {
+  position: relative;
+}
+
+.photo img {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  border-radius: 5px;
+}
+
+.number {
+  position: absolute;
+  bottom: 8px;
+  left: 8px;
+  background: #000b;
+  padding: 5px 9px;
+  border-radius: 4px;
+}
+
+.viewer {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: #000;
+  z-index: 10;
+  align-items: center;
+  justify-content: center;
+}
+
+.viewer img {
+  max-width: 95%;
+  max-height: 85%;
+  object-fit: contain;
+}
+
+.close {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  font-size: 30px;
+  color: white;
+  background: none;
+  border: none;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>STUDIO REVANTS</h1>
+  <p>CLIENT PHOTO GALLERY</p>
+</header>
+
+<div class="gallery" id="gallery"></div>
+
+<div class="viewer" id="viewer">
+  <button class="close" onclick="closePhoto()">×</button>
+  <img id="largePhoto">
+</div>
+
+<script>
+function openPhoto(src) {
+  document.getElementById("largePhoto").src = src;
+  document.getElementById("viewer").style.display = "flex";
+}
+
+function closePhoto() {
+  document.getElementById("viewer").style.display = "none";
+}
+</script>
+
+</body>
+</html>
